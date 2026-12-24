@@ -36,6 +36,16 @@ class CandidateLaunchService
             $publication->revision,
             $candidate->external_id,
         );
+        $expiresAt = $response['expires_at'] ?? null;
+        if (($response['package_id'] ?? null) !== $publication->package_id
+            || ($response['revision'] ?? null) !== $publication->revision
+            || ($response['external_candidate_id'] ?? null) !== $candidate->external_id
+            || ! is_string($expiresAt)
+            || ($expiryTimestamp = strtotime($expiresAt)) === false
+            || $expiryTimestamp <= now()->timestamp) {
+            throw new UnexpectedValueException('AlignEx returned launch details for a different or expired candidate assignment.');
+        }
+
         $launchUrl = $response['launch_url'] ?? null;
         $base = parse_url((string) config('alignex.base_url'));
         $launch = is_string($launchUrl) ? parse_url($launchUrl) : false;

@@ -52,7 +52,7 @@ For `package_hash`:
 4. Encode compact UTF-8 JSON without escaped slashes or Unicode characters.
 5. SHA-256 the resulting bytes and encode as lowercase hexadecimal.
 
-Every SDK implementation must pass the same shared hash vectors before release. Do not rely on default JSON settings that differ between languages.
+Every SDK implementation must pass the shared [package hash vectors](../spec/package-hash-vectors.json) before release. Do not rely on default JSON settings that differ between languages.
 
 ## Candidate launch
 

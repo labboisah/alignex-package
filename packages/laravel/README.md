@@ -6,7 +6,10 @@ Laravel adapter for the currently live AlignEx integration API. This package is 
 
 - PHP 8.2+
 - Laravel 11, 12, or 13
-- Any database supported by the host Laravel application and the included schema migration
+- Laravel 11–13 test suites have been exercised on PHP 8.5; PHP 8.2–8.4 are not yet in the tested runtime matrix
+- SQLite is used by the automated migration and feature tests; MySQL and other drivers are not yet release-certified
+
+Laravel 11 is retained as a compatibility target, but its upstream security-support window has ended; use Laravel 12 or later for maintained production applications.
 
 ## Install from this repository
 
@@ -43,7 +46,7 @@ php artisan vendor:publish --tag=alignex-migrations
 php artisan migrate
 ```
 
-The migration creates only `alignex_*` tables. It does not rewrite host tables. Set `alignex.tenant_key` to the host's fixed tenant key for a single-tenant installation; multi-tenant hosts must derive a tenant key from authenticated server-side context and use `forTenant()` when querying the provided models. Never accept the tenant key from candidate or administrator request input.
+The migrations create only `alignex_*` tables. They do not rewrite host tables. On an upgrade, publish the new migration files and run `php artisan migrate`; do not rerun or edit migrations that have already been applied. Set `alignex.tenant_key` to the host's fixed tenant key for a single-tenant installation; multi-tenant hosts must derive a tenant key from authenticated server-side context and use `forTenant()` when querying the provided models. Never accept the tenant key from candidate or administrator request input.
 
 Register the callback URL shown by:
 
@@ -90,6 +93,8 @@ $launch = $client->createCandidateLaunch('client-exam-001', 1, 'candidate-123');
 `$launch['launch_url']` contains a single-use token. Use it only for the immediate server-authorized candidate redirect; do not log or persist it.
 
 The v1 package contract supports online single-choice, multiple-choice, and true/false questions. The SDK can author a local revision and submit it through the live package-publish endpoint, but rescheduling an active exam, per-candidate extra time, and other lifecycle operations after an attempt starts are not available through the current API. Integrated supervision is also not exposed by this SDK.
+
+The shared hash conformance fixtures live at [`spec/package-hash-vectors.json`](../../spec/package-hash-vectors.json).
 
 ## Result handling and recovery
 

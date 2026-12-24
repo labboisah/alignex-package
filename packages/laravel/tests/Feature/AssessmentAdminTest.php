@@ -17,6 +17,7 @@ use Illuminate\Auth\GenericUser;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class AssessmentAdminTest extends TestCase
@@ -37,16 +38,22 @@ class AssessmentAdminTest extends TestCase
 
     protected function tearDown(): void
     {
-        $eventsMigration = require __DIR__.'/../../database/migrations/2026_12_24_000002_create_alignex_result_events_table.php';
-        $eventsMigration->down();
-
         $publicationMigration = require __DIR__.'/../../database/migrations/2026_12_24_000003_add_alignex_publication_request_payload.php';
         $publicationMigration->down();
+
+        $eventsMigration = require __DIR__.'/../../database/migrations/2026_12_24_000002_create_alignex_result_events_table.php';
+        $eventsMigration->down();
 
         $assessmentMigration = require __DIR__.'/../../database/migrations/2026_12_24_000001_create_alignex_assessment_tables.php';
         $assessmentMigration->down();
 
         parent::tearDown();
+    }
+
+    public function test_publication_upgrade_adds_saved_request_and_error_columns(): void
+    {
+        $this->assertTrue(Schema::hasColumn('alignex_exam_package_publications', 'request_payload'));
+        $this->assertTrue(Schema::hasColumn('alignex_exam_package_publications', 'last_error'));
     }
 
     public function test_admin_dashboard_requires_auth_and_renders_alignex_branding(): void
@@ -207,6 +214,23 @@ class AssessmentAdminTest extends TestCase
         $this->assertDatabaseCount('alignex_question_banks', 0);
     }
 
+    public function test_admin_cannot_edit_another_tenants_records(): void
+    {
+        $this->actingAs(new GenericUser(['id' => 1, 'name' => 'Admin']));
+        $subject = Subject::query()->create([
+            'tenant_key' => 'tenant-b',
+            'external_id' => 'subject-b',
+            'name' => 'Private subject',
+        ]);
+
+        $this->put("/alignex/subjects/{$subject->id}", [
+            'name' => 'Changed name',
+            'description' => null,
+        ])->assertNotFound();
+
+        $this->assertSame('Private subject', $subject->fresh()->name);
+    }
+
     public function test_publish_saves_exact_snapshot_before_request_and_reuses_it_after_ambiguous_failure(): void
     {
         $this->actingAs(new GenericUser(['id' => 1, 'name' => 'Admin']));
@@ -291,14 +315,19 @@ class AssessmentAdminTest extends TestCase
         ]);
 
         $launchCalls = 0;
-        Http::fake(function (Request $request) use (&$launchCalls) {
+        Http::fake(function (Request $request) use (&$launchCalls, $exam, $candidate) {
             $launchCalls++;
 
             return Http::response([
+                'package_id' => 'exam-'.$exam->external_id,
+                'revision' => 1,
+                'external_candidate_id' => $launchCalls === 3 ? 'another-candidate' : $candidate->external_id,
                 'launch_url' => $launchCalls === 1
                     ? 'https://alignex.example.test/exam/login#launch_token=abc123'
-                    : 'https://attacker.example/exam/login#launch_token=abc123',
-                'expires_at' => '2030-01-01T10:00:00+00:00',
+                    : ($launchCalls === 2
+                        ? 'https://attacker.example/exam/login#launch_token=abc123'
+                        : 'https://alignex.example.test/exam/login#launch_token=abc123'),
+                'expires_at' => now()->addMinutes(4)->toIso8601String(),
             ]);
         });
         $this->post("/alignex/exams/{$exam->id}/candidates/{$candidate->id}/launch")
@@ -306,7 +335,9 @@ class AssessmentAdminTest extends TestCase
 
         $this->post("/alignex/exams/{$exam->id}/candidates/{$candidate->id}/launch")
             ->assertSessionHasErrors('alignex');
-        $this->assertSame(2, $launchCalls);
+        $this->post("/alignex/exams/{$exam->id}/candidates/{$candidate->id}/launch")
+            ->assertSessionHasErrors('alignex');
+        $this->assertSame(3, $launchCalls);
     }
 
     private function createExam(): Exam

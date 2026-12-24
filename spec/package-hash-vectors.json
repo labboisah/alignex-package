@@ -1,0 +1,37 @@
+{
+  "contract": "alignex.package-hash-vectors.v1",
+  "vectors": [
+    {
+      "name": "nested-key-order-unicode-and-slashes",
+      "package": {
+        "package_id": "vector-1",
+        "revision": 1,
+        "exam": {
+          "title": "M\u0101th / Science",
+          "timezone": "Africa/Lagos"
+        },
+        "candidates": [
+          { "external_id": "candidate-1" },
+          { "external_id": "candidate-2" }
+        ]
+      },
+      "sha256": "6ca54a3db8adf6b14340be6d3729e95bce6db0f44d5bb33d7867a1665f92d886"
+    },
+    {
+      "name": "array-order-is-significant",
+      "package": {
+        "package_id": "vector-1",
+        "revision": 1,
+        "exam": {
+          "title": "M\u0101th / Science",
+          "timezone": "Africa/Lagos"
+        },
+        "candidates": [
+          { "external_id": "candidate-2" },
+          { "external_id": "candidate-1" }
+        ]
+      },
+      "sha256": "4a830594c001adc2e790da9a89eeeeb2151d0ff030c10666cb270bb6117f7cb9"
+    }
+  ]
+}

@@ -7,6 +7,20 @@ use AlignEx\Laravel\Tests\TestCase;
 
 class CanonicalPackageHasherTest extends TestCase
 {
+    public function test_shared_package_hash_conformance_vectors(): void
+    {
+        $fixturePath = dirname(__DIR__, 4).'/spec/package-hash-vectors.json';
+        $fixtureContent = file_get_contents($fixturePath);
+        $this->assertNotFalse($fixtureContent);
+
+        $fixtures = json_decode($fixtureContent, true, flags: JSON_THROW_ON_ERROR);
+        $hasher = new CanonicalPackageHasher;
+
+        foreach ($fixtures['vectors'] as $vector) {
+            $this->assertSame($vector['sha256'], $hasher->hash($vector['package']), $vector['name']);
+        }
+    }
+
     public function test_object_key_order_does_not_change_hash_and_array_order_does(): void
     {
         $hasher = new CanonicalPackageHasher;
