@@ -1,6 +1,6 @@
 # Package implementation guide
 
-> Status: implementation plan. The documentation repository does not yet contain released SDK packages. This guide describes the order and acceptance criteria for building them.
+> Status: active implementation. The Laravel reference package is being built in `packages/laravel/`; it is not release-certified yet. See the [implementation progress log](../IMPLEMENTATION_PROGRESS.md).
 
 ## 1. Product boundary
 
@@ -190,6 +190,9 @@ Release a stack only when its package version, runtime/framework/database suppor
 | Result outbox, client acknowledgment endpoint, retries, entity delivery history/retry UI | Implemented; deployment must run Laravel's scheduler |
 | Post-publish reschedule/accommodation/content lifecycle API | Specified, not implemented |
 | Integrated supervisor identity handoff and monitor APIs | Specified, not implemented |
-| Installable multi-stack SDK packages and customizable shared admin UI | Not released |
+| Laravel package foundation (models, namespaced migration, canonical hash, v1 validation and API client) | Implemented in progress log; not release-certified |
+| Durable signed callback inbox, ACK retry, Laravel routes and result processing | In progress |
+| AlignEx-branded assessment administration UI with developer overrides | Planned |
+| Node/Python/other stack SDKs | Planned |
 
 Do not expose planned package features as production-ready until the corresponding AlignEx API and SDK implementation has passed its release gates.

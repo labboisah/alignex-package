@@ -1,8 +1,8 @@
 # AlignEx Integration Package
 
-This repository is the implementation specification for installable AlignEx integration packages. It is separate from the AlignEx application repository so the SDKs can be versioned and released independently.
+This repository contains the implementation specification and the first installable AlignEx integration package. It is separate from the AlignEx application repository so SDKs can be versioned and released independently.
 
-> Status: design and implementation documentation only. No installable SDK is released yet. The existing AlignEx Website Integrations page and `/api/integrations/v1` contract remain the current integration path.
+> Status: the Laravel package is under active implementation and is not yet a production release. The existing AlignEx Website Integrations page and `/api/integrations/v1` contract remain the current integration path.
 
 ## Goal
 
@@ -27,6 +27,8 @@ The client website remains the authoritative owner of its candidate and assessme
 - [Supervision and operator access](docs/supervision.md)
 - [Package implementation guide](docs/implementation-guide.md)
 - [Stack support and implementation plan](docs/stack-support.md)
+- [Laravel SDK](packages/laravel/README.md)
+- [Implementation progress log](IMPLEMENTATION_PROGRESS.md)
 
 ## Proposed repository layout
 
@@ -48,7 +50,7 @@ web/
 docs/
 ```
 
-The layout is a target, not a claim that these packages already exist. The first implementation should establish the contract and a supported Laravel package before declaring other SDKs production-ready.
+The Laravel package is in `packages/laravel/`. Node, Python, and other adapters remain planned until they pass the shared contract and conformance suite.
 
 ## Expected install experience
 
@@ -61,4 +63,4 @@ The eventual stack-specific installer should:
 5. Show the standard AlignEx-branded assessment UI, with documented theme and component extension points for client developers.
 6. Ask the administrator to copy the one-time environment block from AlignEx and register the SDK-provided callback URL on the Website Integrations page.
 
-Commands and package names are intentionally not specified until the first SDK implementation is ready for release.
+The current Composer package name is `alignex/laravel`. It can be installed from this Git repository's `main` branch during development; no stable SDK release has been certified yet.
