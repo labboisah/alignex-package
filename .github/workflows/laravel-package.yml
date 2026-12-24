@@ -36,7 +36,9 @@ jobs:
         run: composer validate --strict
       - name: Resolve framework test matrix
         working-directory: packages/laravel
-        run: composer update --with-all-dependencies --prefer-dist orchestra/testbench:${{ matrix.testbench }}
+        run: |
+          composer require --dev --no-interaction --no-update orchestra/testbench:${{ matrix.testbench }}
+          composer update --with-all-dependencies --prefer-dist
       - name: Run package tests
         working-directory: packages/laravel
         run: composer test
