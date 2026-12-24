@@ -7,6 +7,12 @@ return [
 
     'timeout' => 10,
     'connect_timeout' => 3,
+    'webhook_path' => 'api/alignex/webhooks/results',
+    'webhook_tolerance_seconds' => 300,
+    'webhook_rate_limit' => 1200,
+    'webhook_max_bytes' => 1048576,
+    'result_queue' => null,
+    'result_processing_lease_seconds' => 300,
 
     'tenant_key' => 'default',
 

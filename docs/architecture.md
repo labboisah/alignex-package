@@ -55,7 +55,7 @@ For an existing client website, the preferred path is to use the SDK schema. A s
 3. The SDK migrations are run in the client website. The installer connects its assessment module to host authentication and tenant scope.
 4. Client administrators create or import candidates, questions, papers, and exams using the SDK module or a supported adapter.
 5. The client backend validates and publishes an immutable content revision to AlignEx. It saves the acknowledgement and AlignEx identifiers locally.
-6. After publishing, the client may reschedule the package, set candidate-specific windows or accommodations, or publish a later content revision. These are audited lifecycle operations, not silent edits to a published snapshot.
+6. With the current live API, a published package is an immutable delivery snapshot; changes that need new content require a higher revision, and AlignEx rejects replacement once an attempt has started. Rescheduling and candidate-specific accommodations are future lifecycle operations, not currently available integration calls.
 7. When an eligible candidate is ready, the client backend requests a one-time launch link and redirects the candidate to AlignEx.
 8. Client staff open AlignEx supervision for the relevant exam using individual, exam-scoped supervisor access. The SDK may provide the link/context, but must not pass the integration bearer token to the browser.
 9. AlignEx delivers the exam and owns live monitoring and interventions. It POSTs signed result events today; signed lifecycle/supervision events are a target capability and must not be assumed available yet.

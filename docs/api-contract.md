@@ -86,6 +86,8 @@ The SDK callback handler must:
 
 AlignEx retries unsuccessful or unacknowledged deliveries. The callback endpoint should return success only after durable persistence; process the stored event asynchronously where possible.
 
+The Laravel reference package registers `route('alignex.webhooks.results')`, stores each raw signed event in its namespaced `alignex_result_events` inbox before calling the acknowledgment endpoint, and exposes `AlignExResultReceived` for host-side processing. It provides `alignex:results:retry-pending` for failed/lost local processing jobs. Host result handlers must still apply the event idempotently using `event_id`.
+
 Current callbacks cover terminal attempt results only. They do not stream each answer or live proctoring event. The lifecycle API must add signed, idempotent events for schedule changes, candidate schedule/accommodation changes, content revision acceptance, cancellation, and the agreed supervision-event mirror. Event IDs must be stable across retries; callback consumers must be able to reconcile missed events through the package status endpoint or a future supervision read API.
 
 Supervision is handled separately from result callbacks. Current integration credentials cannot read the live monitor or invoke supervisor actions. See [supervision.md](supervision.md) for the current boundary and recommended future operator-access design.

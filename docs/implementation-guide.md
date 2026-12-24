@@ -191,7 +191,7 @@ Release a stack only when its package version, runtime/framework/database suppor
 | Post-publish reschedule/accommodation/content lifecycle API | Specified, not implemented |
 | Integrated supervisor identity handoff and monitor APIs | Specified, not implemented |
 | Laravel package foundation (models, namespaced migration, canonical hash, v1 validation and API client) | Implemented in progress log; not release-certified |
-| Durable signed callback inbox, ACK retry, Laravel routes and result processing | In progress |
+| Durable signed callback inbox, ACK retry, Laravel routes and result processing | Implemented; awaiting package release validation |
 | AlignEx-branded assessment administration UI with developer overrides | Planned |
 | Node/Python/other stack SDKs | Planned |
 

@@ -15,8 +15,8 @@ This log tracks completed implementation phases and their pushed commits. Update
 | --- | --- | --- | --- |
 | 0 | Bootstrap the GitHub repository, consolidate the existing package specifications, and establish this progress log | Complete | `3d91f32` |
 | 1 | Laravel package foundation: Composer metadata, configuration, API client, validation, migrations, and core services | Complete | `a9cc305` |
-| 2 | Laravel routes, candidate launch/status, signed callback inbox, result acknowledgment, and retry behavior | In progress | — |
-| 3 | AlignEx-branded assessment administration UI with documented developer theme overrides | Planned | — |
+| 2 | Laravel routes, candidate launch/status, signed callback inbox, result acknowledgment, and retry behavior | Complete | To be recorded |
+| 3 | AlignEx-branded assessment administration UI with documented developer theme overrides | In progress | — |
 | 4 | Conformance/feature tests, install and upgrade guidance, release validation, and compatibility notes | Planned | — |
 
 ## Phase entries
@@ -26,7 +26,7 @@ This log tracks completed implementation phases and their pushed commits. Update
 - **Started:** 2026-12-24
 - **Scope:** Preserve the existing GitHub `main` history, integrate the local implementation specifications, and publish this progress log.
 - **Validation:** Documentation link targets exist; staged `git diff --check` passed.
-- **Outcome / commit:** Local specifications and progress log were committed and pushed directly to `main` as `c3892a6`.
+- **Outcome / commit:** Local specifications were committed as `c3892a6`; the Phase 0 completion log was pushed as `3d91f32`.
 - **Follow-ups:** Pending.
 
 ### Phase 1 — Laravel package foundation
@@ -41,6 +41,14 @@ This log tracks completed implementation phases and their pushed commits. Update
 
 - **Started:** 2026-12-24
 - **Scope:** Register the client-site signed callback route, persist results to a durable unique inbox, acknowledge after commit, and provide safe retry behavior.
+- **Validation:** Composer metadata validation passed; Laravel package tests passed (21 tests, 67 assertions); PHP syntax checks passed for 30 package files; tests cover raw-body signatures, stale/replayed/mismatched callbacks, durable ACK failure, duplicate delivery, queue recovery, and migrations.
+- **Outcome / commit:** Namespaced result inbox, HMAC verification, result event job/event, explicit ACK flow, pending-event retry command, and route configuration are implemented. Awaiting this phase's push commit.
+- **Follow-ups:** Phase 3 adds the optional branded admin experience and host-auth/theme extension points.
+
+### Phase 3 — Assessment administration UI
+
+- **Started:** 2026-12-24
+- **Scope:** Add a host-authenticated, tenant-scoped Laravel UI for managing assessment data and publishing/monitoring current-API exam packages, with AlignEx branding and documented overrides.
 - **Validation:** Pending.
 - **Outcome / commit:** Pending.
-- **Follow-ups:** Pending.
+- **Follow-ups:** Lifecycle and supervision actions remain unavailable until AlignEx exposes the corresponding APIs.

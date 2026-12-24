@@ -14,7 +14,7 @@ Framework adapters may differ in syntax and database tooling, but must not chang
 
 ## Proposed stack targets
 
-These are planned targets, not released packages. A stack is supported only after its conformance suite passes and its install, migration, upgrade, and security guidance is published.
+These are proposed targets, not production-certified packages. The Laravel adapter is under active implementation; other stacks remain planned. A stack is supported only after its conformance suite passes and its install, migration, upgrade, and security guidance is published.
 
 | Website stack | Proposed distribution | Framework integration |
 | --- | --- | --- |
@@ -81,22 +81,20 @@ The SDK should ship a default assessment module for sites without assessment tab
 
 ## Phased delivery
 
-### Phase 0: Freeze contracts
+### Phase 0: Freeze the live contract
 
-- Freeze the logical assessment schema and required columns.
-- Publish OpenAPI and JSON Schema for package publication, revisioning, rescheduling, candidate schedule/accommodation, active time adjustment, cancellation, status, launch, result acknowledgment, and callbacks.
-- Add canonical hash vectors, signature vectors, and duplicate/replay test cases.
-- Define how client-side schema versions map to the AlignEx package contract and how attempts pin content/timing snapshots.
-- Freeze concurrency, retry, audit, and in-progress reschedule semantics before implementing stack adapters.
+- Freeze the currently live package publication, status, candidate launch, result callback, and acknowledgment operations for the first SDK.
+- Mark post-publication rescheduling, candidate accommodations, active time adjustments, cancellation, and integrated supervision as planned until AlignEx exposes and tests those APIs.
+- Add canonical hash vectors, signature vectors, and duplicate/replay test cases for live operations.
+- Keep future lifecycle semantics documented separately; do not add SDK methods that imply unavailable endpoints exist.
 
 ### Phase 1: Laravel reference SDK
 
-- Implement Composer package discovery, config, migrations, models, host-auth hooks, routes, middleware, package publisher/revision support, schedule and time-adjustment services, launch service, and an idempotent callback inbox/acknowledgment flow.
-- Provide an installer command that displays required environment values and callback URL.
-- Provide the default assessment-management module or clearly scoped extension points.
-- Verify credential ownership and the `api_integration` entitlement with AlignEx; never trust SDK-side entitlement state.
-- Persist local schedule/content revisions, candidate accommodations, attempt snapshots, and an idempotent outbox for lifecycle operations.
-- Run the shared conformance suite against the real AlignEx API in tests.
+- Implement Composer package discovery, config, namespaced schema/models, routes, current-API client, package hash/validation, candidate launch/status, and a signed durable result inbox with explicit acknowledgment and recovery.
+- Provide the default assessment-management module for the supported current package workflow, with host authentication and tenant scope supplied by the installer.
+- Treat AlignEx's active license and `api_integration` entitlement as server-authoritative; surface API denials without success-shaped local states.
+- Persist the exact package identity/content required for safe retries and reconcile ambiguous publish outcomes with the status endpoint.
+- Run conformance fixtures and framework tests; never use unavailable post-publish lifecycle or supervision endpoints.
 
 ### Phase 2: Node/TypeScript and Python
 
