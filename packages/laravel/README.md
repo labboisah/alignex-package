@@ -6,7 +6,7 @@ Laravel adapter for the currently live AlignEx integration API. This package is 
 
 - PHP 8.2+
 - Laravel 12 or 13
-- Laravel 12 and 13 test suites have been exercised on PHP 8.5; CI checks PHP 8.2 for Laravel 12 and PHP 8.3 for Laravel 13
+- CI tests Laravel 12 on PHP 8.2 and Laravel 13 on PHP 8.3; both supported Laravel versions also pass locally on PHP 8.5
 - SQLite is used by the automated migration and feature tests; MySQL and other drivers are not yet release-certified
 
 ## Install from this repository

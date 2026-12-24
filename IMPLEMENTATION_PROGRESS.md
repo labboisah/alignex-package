@@ -17,7 +17,7 @@ This log tracks completed implementation phases and their pushed commits. Update
 | 1 | Laravel package foundation: Composer metadata, configuration, API client, validation, migrations, and core services | Complete | `a9cc305` |
 | 2 | Laravel routes, candidate launch/status, signed callback inbox, result acknowledgment, and retry behavior | Complete | `134e6d0` |
 | 3 | AlignEx-branded assessment administration UI with documented developer theme overrides | Complete | `67ae23b` |
-| 4 | Conformance/feature tests, install and upgrade guidance, release validation, and compatibility notes | In progress | — |
+| 4 | Conformance/feature tests, install and upgrade guidance, release validation, and compatibility notes | Complete for Laravel 12/13 + SQLite | `2ec6ffa` |
 
 ## Phase entries
 
@@ -57,6 +57,6 @@ This log tracks completed implementation phases and their pushed commits. Update
 
 - **Started:** 2026-12-24
 - **Scope:** Verify install/upgrade paths, supported Laravel compatibility, API conformance and security boundaries; publish accurate release guidance and a compatibility matrix.
-- **Validation:** Pending.
-- **Outcome / commit:** Pending.
-- **Follow-ups:** Do not mark the package production-ready until every release gate has evidence.
+- **Validation:** CI passed Laravel 12 on PHP 8.2 and Laravel 13 on PHP 8.3 (32 tests, 137 assertions per job). The same supported Laravel versions passed locally on PHP 8.5. Strict Composer validation passed for both distribution manifests, Composer audit found no advisories on the Laravel 13 dependency set, and PHP syntax checks passed for 50 package files.
+- **Outcome / commit:** Shared UTF-8/canonical-hash fixtures, upgrade migration coverage, launch-response identity/expiry validation, installation/compatibility guidance, and the CI matrix are published in `d0ad608`, `689d6ea`, and `2ec6ffa`. Laravel 11 was removed from supported constraints after Composer's security-advisory policy blocked its framework dependency; no advisories were suppressed.
+- **Follow-ups:** SQLite is the only database covered by automated tests. MySQL and other drivers are not release-certified; the package documentation states this limitation. The SDK remains limited to currently live AlignEx APIs.

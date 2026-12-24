@@ -193,9 +193,9 @@ Release a stack only when its package version, runtime/framework/database suppor
 | Result outbox, client acknowledgment endpoint, retries, entity delivery history/retry UI | Implemented; deployment must run Laravel's scheduler |
 | Post-publish reschedule/accommodation/content lifecycle API | Specified, not implemented |
 | Integrated supervisor identity handoff and monitor APIs | Specified, not implemented |
-| Laravel package foundation (models, namespaced migration, canonical hash, v1 validation and API client) | Implemented in progress log; not release-certified |
-| Durable signed callback inbox, ACK retry, Laravel routes and result processing | Implemented; awaiting package release validation |
-| AlignEx-branded assessment administration UI with developer overrides | Implemented for Laravel Blade; not release-certified |
+| Laravel package foundation (models, namespaced migration, canonical hash, v1 validation and API client) | Implemented and tested on Laravel 12/13 with SQLite |
+| Durable signed callback inbox, ACK retry, Laravel routes and result processing | Implemented and tested on Laravel 12/13 with SQLite |
+| AlignEx-branded assessment administration UI with developer overrides | Implemented and tested for Laravel Blade on Laravel 12/13 |
 | Node/Python/other stack SDKs | Planned |
 
 Do not expose planned package features as production-ready until the corresponding AlignEx API and SDK implementation has passed its release gates.
