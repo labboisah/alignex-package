@@ -13,8 +13,8 @@ This log tracks completed implementation phases and their pushed commits. Update
 
 | Phase | Scope | Status | Commit |
 | --- | --- | --- | --- |
-| 0 | Bootstrap the GitHub repository, consolidate the existing package specifications, and establish this progress log | In progress | — |
-| 1 | Laravel package foundation: Composer metadata, configuration, API client, validation, migrations, and core services | Planned | — |
+| 0 | Bootstrap the GitHub repository, consolidate the existing package specifications, and establish this progress log | Complete | `c3892a6` |
+| 1 | Laravel package foundation: Composer metadata, configuration, API client, validation, migrations, and core services | In progress | — |
 | 2 | Laravel routes, candidate launch/status, signed callback inbox, result acknowledgment, and retry behavior | Planned | — |
 | 3 | AlignEx-branded assessment administration UI with documented developer theme overrides | Planned | — |
 | 4 | Conformance/feature tests, install and upgrade guidance, release validation, and compatibility notes | Planned | — |
@@ -26,5 +26,13 @@ This log tracks completed implementation phases and their pushed commits. Update
 - **Started:** 2026-12-24
 - **Scope:** Preserve the existing GitHub `main` history, integrate the local implementation specifications, and publish this progress log.
 - **Validation:** Documentation link targets exist; staged `git diff --check` passed.
-- **Outcome / commit:** Repository bootstrap files are staged; commit and push are pending.
+- **Outcome / commit:** Local specifications and progress log were committed and pushed directly to `main` as `c3892a6`.
+- **Follow-ups:** Pending.
+
+### Phase 1 — Laravel package foundation
+
+- **Started:** 2026-12-24
+- **Scope:** Create a Composer package that can be installed into a Laravel host application without coupling to the AlignEx application.
+- **Validation:** Pending.
+- **Outcome / commit:** Pending.
 - **Follow-ups:** Pending.
