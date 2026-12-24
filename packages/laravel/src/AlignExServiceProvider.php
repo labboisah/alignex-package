@@ -42,6 +42,8 @@ class AlignExServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadRoutesFrom(__DIR__.'/../routes/api.php');
+        $this->loadRoutesFrom(__DIR__.'/../routes/admin.php');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'alignex');
 
         $this->publishes([
             __DIR__.'/../config/alignex.php' => config_path('alignex.php'),
@@ -52,7 +54,13 @@ class AlignExServiceProvider extends ServiceProvider
                 => database_path('migrations/2026_12_24_000001_create_alignex_assessment_tables.php'),
             __DIR__.'/../database/migrations/2026_12_24_000002_create_alignex_result_events_table.php'
                 => database_path('migrations/2026_12_24_000002_create_alignex_result_events_table.php'),
+            __DIR__.'/../database/migrations/2026_12_24_000003_add_alignex_publication_request_payload.php'
+                => database_path('migrations/2026_12_24_000003_add_alignex_publication_request_payload.php'),
         ], 'alignex-migrations');
+
+        $this->publishes([
+            __DIR__.'/../resources/views' => resource_path('views/vendor/alignex'),
+        ], 'alignex-views');
 
         if ($this->app->runningInConsole()) {
             $this->commands([RetryPendingResultsCommand::class]);

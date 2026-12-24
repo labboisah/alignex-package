@@ -15,6 +15,12 @@ return [
     'result_processing_lease_seconds' => 300,
 
     'tenant_key' => 'default',
+    'tenant_resolver' => null,
+    'admin' => [
+        'enabled' => true,
+        'prefix' => 'alignex',
+        'middleware' => ['web', 'auth'],
+    ],
 
     'branding' => [
         'name' => 'AlignEx',

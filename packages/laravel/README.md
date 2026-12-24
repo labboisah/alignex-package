@@ -53,6 +53,26 @@ route('alignex.webhooks.results');
 
 It defaults to `/api/alignex/webhooks/results` and must be reachable over public HTTPS. Register that URL on the AlignEx Website Integrations page. The package verifies the raw-body HMAC and timestamp, checks the event-ID header, persists the unique event into `alignex_result_events`, queues processing, and then calls AlignEx's authenticated acknowledgment endpoint. A non-successful ACK remains an HTTP failure so AlignEx retries the callback; repeated event IDs do not create duplicate inbox rows or processing jobs.
 
+## Administration UI and host integration
+
+The optional Blade administration UI is available at `/alignex` and is protected by `web` and `auth` middleware by default. It creates subjects, question banks, candidates, questions/options, exams, and fixed papers; it can publish packages, refresh status, and issue one-time candidate launch redirects. Blade is used so a Laravel client does not need to add Inertia, React, or a frontend build to install the SDK.
+
+Restrict the UI to the host application's assessment administrators by configuring `alignex.admin.middleware`, for example:
+
+```php
+'admin' => [
+    'enabled' => true,
+    'prefix' => 'alignex',
+    'middleware' => ['web', 'auth', 'can:manage-assessments'],
+],
+```
+
+For a multi-tenant application, implement `AlignEx\Laravel\Contracts\TenantKeyResolver` and set `alignex.tenant_resolver` to its class. The resolver receives the authenticated Laravel request; tenant keys are never accepted from form input. Single-tenant sites may use the default `alignex.tenant_key`.
+
+The default administration UI uses the AlignEx palette and supports the `alignex.branding.name`, `alignex.branding.logo_url`, and `alignex.branding.colors` configuration values. Colors are emitted as CSS variables such as `--alignex-color-primary`; host styles can override them through the `alignex-styles` Blade stack. To customize layouts or forms, run `php artisan vendor:publish --tag=alignex-views` and edit the host's `resources/views/vendor/alignex` overrides instead of vendor files.
+
+The dashboard supports editing subjects, banks, candidates, questions/options, and exam metadata. Those edits update only the client site's copy; an accepted AlignEx package remains an immutable snapshot. Publish again to send a new revision. A publish retry reuses the exact saved request body, and publishing unchanged content reuses the latest accepted revision instead of creating duplicates. AlignEx remains authoritative and may reject a new revision when its current exam state does not allow one. Archived candidates cannot be newly assigned or launched, and archived banks cannot be used to create questions or exams.
+
 ## Live API client
 
 Resolve the client through Laravel's container. The package computes the canonical package hash when `package_hash` is omitted, validates the supported v1 payload, and preserves structured AlignEx HTTP errors.
@@ -69,7 +89,7 @@ $launch = $client->createCandidateLaunch('client-exam-001', 1, 'candidate-123');
 
 `$launch['launch_url']` contains a single-use token. Use it only for the immediate server-authorized candidate redirect; do not log or persist it.
 
-The v1 package contract supports online single-choice, multiple-choice, and true/false questions. Lifecycle updates after publication and integrated supervision are not implemented by the live API and are intentionally not exposed by this SDK.
+The v1 package contract supports online single-choice, multiple-choice, and true/false questions. The SDK can author a local revision and submit it through the live package-publish endpoint, but rescheduling an active exam, per-candidate extra time, and other lifecycle operations after an attempt starts are not available through the current API. Integrated supervision is also not exposed by this SDK.
 
 ## Result handling and recovery
 
@@ -95,6 +115,6 @@ Schedule::command('alignex:results:retry-pending')
 
 ## Current implementation boundary
 
-The current implementation provides models, namespaced migrations, canonical hashing, v1 payload validation, server-to-server calls for identity/publish/status/launch/acknowledgment, and the signed result inbox with queue-based processing and recovery. The AlignEx-branded assessment administration UI and release certification are still in progress. Do not deploy this development package for production until those phases are complete.
+The current implementation provides models, namespaced migrations, canonical hashing, v1 payload validation, server-to-server calls for identity/publish/status/launch/acknowledgment, a signed result inbox with queue-based processing/recovery, and the AlignEx-branded administration UI with theme and host-auth overrides. Lifecycle and supervision API operations remain unavailable. Release certification and the Laravel compatibility matrix are still in progress; do not deploy this development package for production until those phases are complete.
 
 See the repository's [implementation guide](../../docs/implementation-guide.md) and [API contract](../../docs/api-contract.md) for current/live boundaries.

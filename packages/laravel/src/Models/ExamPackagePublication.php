@@ -14,12 +14,16 @@ class ExamPackagePublication extends Model
 
     protected $fillable = [
         'tenant_key', 'exam_id', 'package_id', 'revision', 'content_hash',
-        'alignex_exam_id', 'status', 'response', 'published_at',
+        'alignex_exam_id', 'status', 'request_payload', 'response', 'last_error', 'published_at',
     ];
 
     protected function casts(): array
     {
-        return ['response' => 'array', 'published_at' => 'immutable_datetime'];
+        return [
+            'request_payload' => 'array',
+            'response' => 'array',
+            'published_at' => 'immutable_datetime',
+        ];
     }
 
     public function exam(): BelongsTo

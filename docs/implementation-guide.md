@@ -78,6 +78,8 @@ Add host adapters for authentication, roles/permissions, tenant scope, database 
 
 The optional assessment module should cover candidate, subject, bank, question, option, exam, assignment, and fixed-paper workflows. Include loading, validation, empty, and error states, plus authorization checks for each host tenant.
 
+The Laravel reference dashboard now provides create and edit flows for subjects, question banks, candidates, questions/options, and exam metadata. It archives banks and candidates rather than deleting records. Client-side edits do not mutate an accepted AlignEx package snapshot; the administrator must publish a new revision. Retries of an ambiguous publish reuse its persisted request body, and identical content does not create a duplicate accepted revision. AlignEx remains authoritative and may refuse a revision when the live exam state disallows it. This does not implement post-start rescheduling, extra time, or exam supervision.
+
 Before publishing:
 
 1. Validate all references, question types, marks, candidates, and candidate papers.
@@ -134,12 +136,13 @@ Use semantic theme tokens instead of hard-coded colors. The initial defaults sho
 | Danger | `#DC2626` |
 | Info | `#2563EB` |
 
-Client developers must be able to customize the administration UI without editing vendor package files or maintaining a fork. The UI implementation should expose:
+Client developers must be able to customize the administration UI without editing vendor package files or maintaining a fork. The Laravel reference package currently exposes:
 
-- A typed theme/configuration object for brand name, logo, favicon, and semantic color tokens.
-- CSS custom properties for colors and other supported visual tokens so host stylesheets can override them.
-- Documented layout/navigation slots and component overrides for supported React UI components.
-- A documented asset and stylesheet registration mechanism for framework adapters.
+- Configurable brand name, logo URL, and semantic color tokens.
+- CSS custom properties for colors, with host stylesheets able to override them through a Blade stack.
+- Publishable Blade view overrides for host-native layout and form changes.
+
+Favicon configuration, React component slots, and a shared React administration UI are not part of the Laravel reference package.
 
 Example of the intended CSS override contract:
 
@@ -192,7 +195,7 @@ Release a stack only when its package version, runtime/framework/database suppor
 | Integrated supervisor identity handoff and monitor APIs | Specified, not implemented |
 | Laravel package foundation (models, namespaced migration, canonical hash, v1 validation and API client) | Implemented in progress log; not release-certified |
 | Durable signed callback inbox, ACK retry, Laravel routes and result processing | Implemented; awaiting package release validation |
-| AlignEx-branded assessment administration UI with developer overrides | Planned |
+| AlignEx-branded assessment administration UI with developer overrides | Implemented for Laravel Blade; not release-certified |
 | Node/Python/other stack SDKs | Planned |
 
 Do not expose planned package features as production-ready until the corresponding AlignEx API and SDK implementation has passed its release gates.

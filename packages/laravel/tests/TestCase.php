@@ -16,6 +16,7 @@ abstract class TestCase extends Orchestra
     {
         parent::setUp();
 
+        $this->app['config']->set('app.key', 'base64:'.base64_encode(str_repeat('a', 32)));
         $this->app['config']->set('alignex.base_url', 'https://alignex.example.test');
         $this->app['config']->set('alignex.client_token', 'client-id.client-secret');
     }

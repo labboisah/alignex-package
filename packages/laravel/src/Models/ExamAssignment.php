@@ -27,6 +27,6 @@ class ExamAssignment extends Model
 
     public function paperQuestions(): HasMany
     {
-        return $this->hasMany(ExamAssignmentQuestion::class)->orderBy('question_order');
+        return $this->hasMany(ExamAssignmentQuestion::class, 'assignment_id')->orderBy('question_order');
     }
 }
